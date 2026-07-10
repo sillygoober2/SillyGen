@@ -1,0 +1,13 @@
+name: SillyGen
+version: '${version}'
+
+main: github.sillygoober2.com.sillyGen.SillyGen
+api-version: '1.21'
+load: POSTWORLD
+
+commands:
+  gen:
+    description: Manage your custom server generators.
+    usage: /gen [create|remove]
+    permission: mygens.admin
+    permission-message: §cYou don't have permission to manage generators!

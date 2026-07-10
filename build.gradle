@@ -1,0 +1,38 @@
+plugins {
+    id 'java-library'
+    id 'xyz.jpenilla.run-paper' version '3.0.2'
+}
+
+group = 'github.sillygoober2.com' // Change to your package structure
+version = '1.1'
+
+repositories {
+    mavenCentral()
+    maven { url 'https://repo.papermc.io/repository/maven-public/' }
+}
+
+dependencies {
+    compileOnly 'io.papermc.paper:paper-api:1.21.1-R0.1-SNAPSHOT'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+runServer {
+    // Configure the Minecraft version for the test server
+    minecraftVersion("1.21.11")
+    jvmArgs("-Xms2G", "-Xmx2G")
+
+
+}
+
+processResources {
+    def props = [version: version]
+    inputs.properties props
+    filesMatching('plugin.yml') {
+        expand props
+    }
+}
